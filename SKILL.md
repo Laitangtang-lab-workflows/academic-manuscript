@@ -49,7 +49,7 @@ The **pipeline front door and format source of truth** for academic manuscripts 
 ⑥ **Citation system**: the `[['key']]` key maps one-to-one onto a library entry; the RIS/ENW pool lives in each manuscript area's `reference\` (**held per manuscript**); running `refs` requires the manuscript directory as the working directory (or `--root` pointing at it), otherwise volume/issue/pages fail to resolve and the reference list falls back to index-level metadata. The manuscript-area scaffold (`AGENTS.md` + `reference\` + `figures\`, generated with the work skeleton) is templated in [references/manuscript-dir-agents.md](references/manuscript-dir-agents.md).
 ⑦ **Language flow**: draft in the working language → tt/three-pass → `_en` draft; register a term in the glossary at its first occurrence.
 ⑧ **Artifact chain and versioning**: .md canonical (committed) → clean copy → docx (an export, never committed).
-⑨ **Punctuation and style**: AI-generated and AI-rewritten text should **favor short sentences ended by periods over dashes, colons and semicolons**; keep the latter only where an enumeration genuinely needs them.
+⑨ **Punctuation and style**: AI-generated and AI-rewritten text should **end sentences with periods rather than chain clauses through dashes, colons and semicolons**; keep the latter only where an enumeration genuinely needs them. Sentence length, rhythm, connectives and voice follow the 中→英「句法与文体」rules of `academic-translation`: complex sentences with genuine subordination are welcome, strings of same-shaped short sentences are not, and active and passive voice are mixed.
 
 ## 3. Math typesetting (quick reference)
 
