@@ -21,7 +21,7 @@ The **pipeline front door and format source of truth** for academic manuscripts 
 |---|---|---|---|
 | 1 Writing | draft in the working language | the .md manuscript | follow §2 format + §3 math rules |
 | 2 Markup processing | gg generate / rr rewrite / ee expand / cc condense / vv fact-check | academic-markup | markers close in pairs, never nested across sections |
-| 3 Translation | tt markers + the three-pass method | this skill (method below) | produces the `_en` draft; glossary maintained alongside |
+| 3 Translation | tt markers + the three-pass method | this skill (method below) | produces the `_en` draft; glossary maintained alongside. For long manuscripts translate in segments with sub-agents, **at most 3 in parallel** (more triggers rate limits and agents fail mid-way); sub-agents must not read an earlier translation when a fresh one is requested; after assembly run a structural parity check against the source (equations, figures, tables, citation markers, headings) before any style pass |
 | 4 Citations | `[['…']]` insert → refs numbering + reference list | academic-markup `refs` | RIS pool, see §2⑥ |
 | 5 Clean copy | strip every marker | academic-markup | iron rule 1 scan |
 | 6 Export | pandoc → docx | word-standards | caption/equation-number formatting is its job |
