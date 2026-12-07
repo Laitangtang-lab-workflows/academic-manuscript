@@ -1,7 +1,7 @@
 ---
 name: academic-manuscript
 description: >-
-  Academic manuscript processing pipeline and .md manuscript format specification (the pipeline front door): a six-station pipeline writing → markup processing → translation → citation numbering → clean copy → Word export, an eight-part manuscript format spec, and a math typesetting standard (italic scalars, bold-italic vectors, bold-upright tensors, upright dimensionless numbers and differentials, category-driven subscripts — the former "Math Format Spec v2" merged in). Use when writing or revising an academic manuscript, defining the .md manuscript format, typesetting math, running the gg/rr/tt/vv marker pipeline, translating Chinese→English, generating citation numbers and reference lists, stripping markers for the clean copy, or exporting to Word. This skill registers interfaces only: marker implementation in academic-markup, document layout in word-standards; math typesetting is mandatory only in the manuscript domain, advisory in research documents. Chinese companion: SKILL.zh-CN.md.
+  Academic manuscript processing pipeline and .md manuscript format specification (the pipeline front door): a seven-station pipeline writing → markup processing → translation → citation numbering → clean copy → Word export → submission readiness, an eight-part manuscript format spec, and a math typesetting standard (italic scalars, bold-italic vectors, bold-upright tensors, upright dimensionless numbers and differentials, category-driven subscripts — the former "Math Format Spec v2" merged in). Use when writing or revising an academic manuscript, defining the .md manuscript format, typesetting math, running the gg/rr/tt/vv marker pipeline, translating Chinese→English, generating citation numbers and reference lists, stripping markers for the clean copy, or exporting to Word. This skill registers interfaces only: marker implementation in academic-markup, document layout in word-standards; math typesetting is mandatory only in the manuscript domain, advisory in research documents. Chinese companion: SKILL.zh-CN.md.
 ---
 
 # Academic Manuscript — the manuscript pipeline and format specification
@@ -15,7 +15,7 @@ The **pipeline front door and format source of truth** for academic manuscripts 
 3. **The math typesetting standard is mandatory only in the manuscript domain**; derivations in research documents follow it as advice, never as a health-check item.
 4. **Before any symbol or numerical value from the literature enters a manuscript**, pass it through `lit-symbol-translation` (explicit mapping + numerical recomputation).
 
-## 1. The six-station pipeline
+## 1. The seven-station pipeline
 
 | Station | Action | Carried by | Key points |
 |---|---|---|---|
@@ -25,6 +25,7 @@ The **pipeline front door and format source of truth** for academic manuscripts 
 | 4 Citations | `[['…']]` insert → refs numbering + reference list | academic-markup `refs` | RIS pool, see §2⑥ |
 | 5 Clean copy | strip every marker | academic-markup | iron rule 1 scan |
 | 6 Export | pandoc → docx | word-standards | caption/equation-number formatting is its job |
+| 7 Submission readiness | journal selection → compliance check → style conversion → highlights & declarations | journal-submission | every journal rule carries a source URL and fetch date; re-check when older than six months; never bend the canonical manuscript to a journal, make a submission copy (`_en-<journal>`) |
 
 **The three-pass translation method** (station 3): pass 1 — understand and restructure (read the source, rebuild the paragraph's logical skeleton, do not translate sentence-by-sentence); pass 2 — draft the translation (render meaning, not words; keep terminology consistent with the glossary); pass 3 — polish as a reviewer (read aloud mentally, remove translationese, tighten connectives, verify every number and symbol against the source). Register a term in the glossary at its first occurrence.
 
@@ -65,6 +66,7 @@ Full text (details, edge cases, examples, maintenance rules): [references/math-t
 | academic-markup | marker pipeline implementation (scan/recall/process/assemble/refs) |
 | word-standards | md→pandoc→docx layout and conversion scripts |
 | lit-symbol-translation | translating and recomputing literature symbols/values before they enter a draft |
+| journal-submission | journal profiles (scope, length, abstract/title rules, policy red lines), submission compliance check, style conversion to a journal, highlights and declarations (station 7) |
 | note-gen | maintaining the reference library (the source of citation keys) |
 
 (The three-pass translation method is inlined in §1 and §2 — station 3 does not depend on a separate skill.)
